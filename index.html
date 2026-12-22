@@ -108,6 +108,11 @@
     background: var(--accent-soft); color: var(--accent); font: 500 12.5px/1.5 Inter, system-ui, sans-serif;
   }
 
+  td.span { vertical-align: middle; }
+  ul.plain { margin: 0 0 14px; padding-left: 22px; }
+  ul.plain li { margin-bottom: 6px; }
+  .dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 10px 0 14px; font: 15px/1.45 Inter, system-ui, sans-serif; }
+  .person .role { color: var(--accent); font: 600 12px/1.4 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; margin-left: 8px; }
   footer { padding: 36px 0 60px; color: var(--muted); font: 14px/1.6 Inter, system-ui, sans-serif; }
   @media (max-width: 600px) {
     body { font-size: 16px; }
@@ -123,6 +128,7 @@
 <nav><div class="wrap">
   <a href="#about">About</a>
   <a href="#topics">Topics</a>
+  <a href="#cfp">Call for Papers</a>
   <a href="#format">Format</a>
   <a href="#program">Program</a>
   <a href="#organizers">Organizers</a>
@@ -137,84 +143,100 @@
     <div class="fact"><b>Dates</b>March 22–24, 2027</div>
     <div class="fact"><b>Venue</b>Santa Clara University, Santa Clara, CA</div>
     <div class="fact"><b>Format</b>In person, two and a half days</div>
-    <div class="fact"><b>Status</b>Proposal under review; details to follow</div>
+    <div class="fact"><b>Submissions due</b>January 29, 2027</div>
   </div>
 </div></header>
 
 <section id="about"><div class="wrap">
   <h2>About</h2>
-  <p><strong>AI systems are starting to improve themselves.</strong> Language-model agents rewrite their own prompts, memory, tools, and code; evolutionary coding agents keep the program variants that score better on an automatic evaluator; and models trained with reinforcement learning on verifiable rewards improve on problems whose answers can be checked. This loop is known as recursive self-improvement (RSI).</p>
-  <p><strong>Science and engineering are a natural testbed for RSI.</strong> Many scientific and engineering problems come with checks that do not depend on human judgment: a simulator, a conservation law, a numerical solver, a proof checker, a wet-lab assay, or a held-out measurement. These checks supply the reward signal an improving system needs, and they make it possible to tell real progress from reward hacking.</p>
-  <p><strong>The symposium brings together two communities that rarely meet:</strong> AI researchers who build self-improving systems, and the scientists, mathematicians, and engineers whose problems come with reliable checks. Our two guiding questions are:</p>
+  <p>This symposium brings together AI researchers developing self-improving systems with scientists, mathematicians, and engineers whose problems offer reliable checks. It focuses on systems that improve over repeated rounds, with science and engineering serving both as applications and as sources of verification.</p>
+  <p>Our two guiding questions are:</p>
   <ol class="questions">
-    <li>How can self-improving AI systems accelerate discovery and design in science and engineering, and how should we measure that they do?</li>
-    <li>What do scientific and engineering problems teach us about building safer and more effective self-improving systems?</li>
+    <li>How can self-improving AI systems accelerate discovery and design in science and engineering, and how should we measure their progress?</li>
+    <li>What can scientific and engineering problems teach us about building safer and more effective self-improving systems?</li>
   </ol>
+  <p style="margin-top:18px">The goals are to develop a shared vocabulary for self-improvement, verifiers, and discovery; to identify open target problems with automatic checkers for comparing systems; and to discuss recommendations for evaluation and oversight in science and engineering.</p>
 </div></section>
 
 <section id="topics"><div class="wrap">
   <h2>Topics</h2>
   <p>Topics include, but are not limited to:</p>
   <div class="topics">
-    <div class="topic"><h3>Self-improving agents for discovery and design</h3><p>Agents that revise their own code, tools, prompts, memory, or skill libraries while working on scientific or engineering tasks.</p></div>
+    <div class="topic"><h3>Self-improving agents for discovery and design</h3><p>Agents that revise their own code, tools, prompts, memory, or skill libraries while working on scientific discovery and engineering design.</p></div>
     <div class="topic"><h3>Automated algorithm and method discovery</h3><p>LLM-guided evolutionary and program search for numerical methods, solvers, optimization heuristics, and scientific software.</p></div>
-    <div class="topic"><h3>Learning from verifiable scientific rewards</h3><p>Simulators, physical constraints, formal proofs, and experimental feedback as training signals.</p></div>
-    <div class="topic"><h3>Self-generated curricula and data</h3><p>Self-play, problem generation, and synthetic data for science and mathematics.</p></div>
-    <div class="topic"><h3>Evaluation of RSI</h3><p>Benchmarks that stay informative as systems improve; contamination; reward hacking and verifier exploits.</p></div>
-    <div class="topic"><h3>Closed-loop and embodied discovery</h3><p>Self-improving models coupled with laboratory automation and high-throughput experiments.</p></div>
-    <div class="topic"><h3>Statistical and decision-theoretic foundations</h3><p>Uncertainty quantification and valid inference for results selected by an improving search.</p></div>
-    <div class="topic"><h3>Safety, oversight, and governance</h3><p>Monitoring, sandboxing, and human oversight of self-modifying systems in high-stakes science.</p></div>
-    <div class="topic"><h3>Case studies</h3><p>Physics, chemistry, materials, biology and medicine, climate science, operations research, and engineering.</p></div>
+    <div class="topic"><h3>Learning from verifiable scientific rewards</h3><p>Simulators, solvers, formal proofs, and experiments as training signals.</p></div>
+    <div class="topic"><h3>Self-generated curricula and data</h3><p>Self-generated curricula, problem generation, and synthetic data.</p></div>
+    <div class="topic"><h3>Evaluation of self-improving systems</h3><p>Measuring the progress of systems that keep improving.</p></div>
+    <div class="topic"><h3>Contamination and verifier exploits</h3><p>Benchmark contamination, reward hacking, and verifier exploits.</p></div>
+    <div class="topic"><h3>Closed-loop discovery</h3><p>Self-improving models coupled with laboratory automation.</p></div>
+    <div class="topic"><h3>Statistical foundations</h3><p>Uncertainty, valid inference, and experimental design.</p></div>
+    <div class="topic"><h3>Safety, oversight, and governance</h3><p>Oversight and governance of self-modifying systems.</p></div>
+    <div class="topic"><h3>Case studies</h3><p>Self-improving systems applied to concrete problems in science and engineering.</p></div>
+    <div class="topic"><h3>Datasets and benchmarks</h3><p>Datasets and benchmarks that measure self-improvement on scientific and engineering tasks.</p></div>
   </div>
+</div></section>
+
+<section id="cfp"><div class="wrap">
+  <h2>Call for Papers</h2>
+  <p>We invite submissions on the topics above, including research, evaluation, and position papers.</p>
+  <ul class="plain">
+    <li><b>Full papers:</b> up to 6 pages.</li>
+    <li><b>Short, position, and demo papers:</b> 2–4 pages.</li>
+    <li>Submissions must use the AAAI format; references do not count toward the page limits.</li>
+    <li>Review is single-blind.</li>
+  </ul>
+  <h3>Important dates</h3>
+  <div class="dates">
+    <div class="fact"><b>Submissions due</b>January 29, 2027</div>
+    <div class="fact"><b>Notification</b>February 12, 2027</div>
+    <div class="fact"><b>Camera-ready</b>February 26, 2027</div>
+  </div>
+  <p>The symposium plans to opt into AAAI Press proceedings.</p>
+  <h3>Submission site</h3>
+  <p>Submissions will be handled through AAAI's EasyChair. The link will be posted here once it is available.</p>
 </div></section>
 
 <section id="format"><div class="wrap">
   <h2>Format</h2>
-  <p>The symposium follows the AAAI in-person policy: all keynote speakers, presenters, and panelists present in person. We aim for a program in which discussion takes as much time as presentation.</p>
-  <h3>Invited talks</h3>
-  <p>Eight invited talks (40 minutes plus 5 minutes of questions) fill the three mornings, balanced between AI researchers building self-improving systems and domain scientists working on problems with strong verifiers.</p>
-  <h3>Contributed talks and posters</h3>
-  <p>Short papers (up to 8 pages including references) and extended abstracts (2 pages) in AAAI style, each reviewed by at least two program committee members. We expect six 10-minute contributed talks and about 35 posters.</p>
-  <h3>Target problems</h3>
-  <p>We will post four to six open problems from science and engineering, each with a public statement, data, and an automatic checker. Participants may bring self-improving systems to these problems before or during the symposium; results, including failures and verifier exploits, are presented on Day 2.</p>
-  <h3>Panels</h3>
-  <p>Each day's invited speakers reconvene for an open-format panel with audience questions.</p>
+  <p>The two-and-a-half-day symposium will open with remarks and an invited talk, followed by an invited session and a panel. The first day will also include contributed talks on accepted papers and a poster session. The second day is planned to include invited sessions, contributed talks, and another poster session. The final half-day will include two invited talks and closing remarks. The symposium will also include discussion of target problems.</p>
+  <h3>Attendance</h3>
+  <p>Open to all registered participants. All participants, including presenters, organizers, and attendees, must register through AAAI. Presenters, keynote speakers, and panelists must give their talks in person. At least one author of each accepted paper must attend and present in person.</p>
 </div></section>
 
 <section id="program"><div class="wrap">
   <h2>Tentative Program</h2>
   <div class="table-scroll">
   <table>
-    <thead><tr><th>Time</th><th>Day 1 · Mar 22</th><th>Day 2 · Mar 23</th><th>Day 3 · Mar 24 (half day)</th></tr></thead>
+    <thead><tr><th>Time</th><th>Monday, Mar 22</th><th>Tuesday, Mar 23</th><th>Wednesday, Mar 24</th></tr></thead>
     <tbody>
-      <tr><td class="time">9:00–9:15</td><td>Opening remarks; introduction of target problems</td><td>Day-2 overview</td><td>Day-3 overview</td></tr>
-      <tr><td class="time">9:15–10:00</td><td><b>Invited talk 1</b><br>Patrick Diamond (Prof., UC San Diego, invited)</td><td><b>Invited talk 4</b><br>Marinka Zitnik (Assoc. Prof., Harvard, invited)</td><td><b>Invited talk 7</b><br>Alan Yuille (Prof., Johns Hopkins, invited)</td></tr>
-      <tr><td class="time">10:00–10:45</td><td><b>Invited talk 2</b><br>James Zou (Assoc. Prof., Stanford, invited)</td><td><b>Invited talk 5</b><br>Sharon Li (Assoc. Prof., UW–Madison, invited)</td><td><b>Invited talk 8</b><br>Jun Wang (Prof., UCL, invited)</td></tr>
-      <tr class="quiet"><td class="time">10:45–11:15</td><td>Coffee break</td><td>Coffee break</td><td>Coffee break</td></tr>
-      <tr><td class="time">11:15–12:00</td><td><b>Invited talk 3</b><br>Wengong Jin (Asst. Prof., Northeastern, invited)</td><td><b>Invited talk 6</b><br>Grant Rotskoff (Asst. Prof., Stanford, invited)</td><td><b>Closing panel:</b> Where should RSI for science and engineering go next?</td></tr>
-      <tr class="quiet"><td class="time">12:00–14:00</td><td>Lunch and social</td><td>Lunch and social</td><td>Closing remarks; lunch</td></tr>
-      <tr><td class="time">14:00–14:30</td><td><b>Contributed talks 1</b><br>3 × 10 min</td><td><b>Contributed talks 2</b><br>3 × 10 min</td><td></td></tr>
-      <tr><td class="time">14:30–15:30</td><td><b>Panel 1:</b> From self-improving AI to self-improving science: does the loop transfer?</td><td><b>Panel 2:</b> Verification as the bottleneck: who checks AI-discovered science?</td><td></td></tr>
-      <tr class="quiet"><td class="time">15:30–15:45</td><td>Coffee break</td><td>Coffee break</td><td></td></tr>
-      <tr><td class="time">15:45–16:30</td><td><b>Poster session 1</b> (15:45–17:30)</td><td><b>Target-problem results</b></td><td></td></tr>
-      <tr><td class="time">16:30–17:30</td><td></td><td><b>Poster session 2</b></td><td></td></tr>
+      <tr><td class="time">9:00–9:15</td><td class="tbd">To be announced</td><td rowspan="3" class="span"><b>Invited session</b></td><td rowspan="3" class="span"><b>Invited talk</b></td></tr>
+      <tr><td class="time">9:15–9:30</td><td><b>Opening remarks</b></td></tr>
+      <tr><td class="time">9:30–10:30</td><td><b>Invited talk</b></td></tr>
+      <tr class="quiet"><td class="time">10:30–11:00</td><td>Coffee break</td><td>Coffee break</td><td>Coffee break</td></tr>
+      <tr><td class="time">11:00–12:30</td><td><b>Invited session and panel</b></td><td><b>Invited session</b></td><td><b>Invited talk</b><br>Closing remarks</td></tr>
+      <tr class="quiet"><td class="time">12:30–14:00</td><td>Lunch</td><td>Lunch</td><td></td></tr>
+      <tr><td class="time">14:00–15:30</td><td><b>Contributed talks</b> on accepted papers</td><td><b>Contributed talks</b> on accepted papers</td><td></td></tr>
+      <tr class="quiet"><td class="time">15:30–16:00</td><td>Coffee break</td><td>Coffee break</td><td></td></tr>
+      <tr><td class="time">16:00–17:00</td><td><b>Poster session</b></td><td><b>Poster session</b></td><td></td></tr>
+      <tr><td class="time">Evening</td><td>AAAI reception (time to be confirmed)</td><td>AAAI plenary session (time to be confirmed)</td><td></td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note">Program, speakers, call for papers, and important dates will be announced here.</p>
+  <p class="note">Session blocks and breaks follow the AAAI Spring Symposium schedule. Speakers and the timing within each block are tentative and will be announced here.</p>
 </div></section>
 
 <section id="organizers"><div class="wrap">
   <h2>Organizers</h2>
   <div class="people">
-    <div class="person"><div class="name">Junchi Yan</div><div class="aff">Shanghai Jiao Tong University</div><span class="tag">AI for Science</span></div>
+    <div class="person"><div class="name">Junchi Yan<span class="role">Chair</span></div><div class="aff">Shanghai Jiao Tong University</div><span class="tag">AI for Science</span></div>
     <div class="person"><div class="name">Huaxiu Yao</div><div class="aff">University of North Carolina at Chapel Hill</div><span class="tag">AI Agents</span></div>
     <div class="person"><div class="name">Zeyu Zheng</div><div class="aff">University of California, Berkeley</div><span class="tag">Operations Research</span></div>
-    <div class="person"><div class="name">Caiming Xiong</div><div class="aff">Recursive</div><span class="tag">Self-Improving AI</span></div>
     <div class="person"><div class="name">Xinyu Ye</div><div class="aff">University of North Carolina at Chapel Hill</div><span class="tag">Quantum ML</span></div>
     <div class="person"><div class="name">Runzhong Wang</div><div class="aff">Massachusetts Institute of Technology</div><span class="tag">Chemistry</span></div>
+    <div class="person"><div class="name">Haoqin Tu</div><div class="aff">University of California, Santa Cruz</div><span class="tag">Multimodal LLMs</span></div>
+    <div class="person"><div class="name">Caiming Xiong</div><div class="aff">Recursive</div><span class="tag">Self-Improving AI</span></div>
+    <div class="person"><div class="name">Cihang Xie</div><div class="aff">University of California, Santa Cruz</div><span class="tag">Vision and Multimodal AI</span></div>
     <div class="person"><div class="name">Linjun Zhang</div><div class="aff">Rutgers University</div><span class="tag">Statistics</span></div>
-    <div class="person"><div class="name">Huangfei Jiang</div><div class="aff">ProphetLab</div><span class="tag">AI Forecasting</span></div>
   </div>
 </div></section>
 
